@@ -22,6 +22,7 @@ export default {
   close: "Close",
   demo: "Open RouteMaster",
   source: "View code",
+  upstream: "Original repository",
   followRoute: { site: "How this site is served", dashboard: "How I access the dashboard", vehicle: "View infrastructure" },
   botAlt: "An actual Gesco alert posted in Discord",
   mouseAlt: "Orpheus panel for manual mouse polling rate changes",

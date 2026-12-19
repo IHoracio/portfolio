@@ -44,15 +44,26 @@ function ProjectDetail({ project, onFollowRoute }: { project: Project } & RouteL
         <p className="eyebrow">{copy.category}</p>
         <h2 id="project-name">{project.title}</h2>
         <p>{copy.story}</p>
+        {copy.highlights && (
+          <ul className="project-highlights">
+            {copy.highlights.map(({ title, description }) => (
+              <li key={title}>
+                <strong>{title}</strong>
+                <span>{description}</span>
+              </li>
+            ))}
+          </ul>
+        )}
         {copy.detail && <p>{copy.detail}</p>}
         {copy.queries && <TripQueries queries={copy.queries} />}
         <ul className="tools" aria-label={t.tools}>
           {project.technologies.map(tech => <li key={tech}>{tech}</li>)}
         </ul>
-        {(project.demoUrl || project.githubUrl || route !== undefined) && (
+        {(project.demoUrl || project.githubUrl || project.upstreamUrl || route !== undefined) && (
           <div className="case-links">
             {project.demoUrl && <a className="action" href={project.demoUrl} target="_blank" rel="noreferrer">{t.demo}<FiArrowUpRight /></a>}
             {project.githubUrl && <a className="text-link" href={project.githubUrl} target="_blank" rel="noreferrer"><FiGithub />{t.source}</a>}
+            {project.upstreamUrl && <a className="text-link" href={project.upstreamUrl} target="_blank" rel="noreferrer"><FiGithub />{t.upstream}</a>}
             {route !== undefined && (
               <a className="text-link" href="#infraestructura" onClick={() => onFollowRoute(route)}>
                 {t.followRoute[route]}<FiArrowDown aria-hidden="true" />

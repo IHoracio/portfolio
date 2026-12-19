@@ -274,6 +274,22 @@ html:has(.project-dialog[open]) { overflow: hidden; }
 }
 .project-copy h2 { margin: 20px 0 22px; font-size: clamp(2.1rem, 5vw, 3.1rem); }
 .project-copy p:not(.eyebrow) { font-size: 1.0625rem; line-height: 1.55; color: #cacbce; margin-top: 14px; }
+.project-highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+.project-highlights li {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: #222426;
+}
+.project-highlights strong { color: var(--accent); font-size: .98rem; line-height: 1.35; }
+.project-highlights span { color: var(--body); font-size: .9rem; line-height: 1.5; }
 .tools { display: flex; flex-wrap: wrap; margin-top: 22px; gap: 6px 0; color: var(--ink); font: 500 .8rem/1.6 var(--mono); }
 .tools li:not(:last-child)::after { content: "/"; margin-inline: 10px; color: var(--accent); }
 .case-links { margin-top: 22px; }
@@ -382,6 +398,8 @@ html:has(.project-dialog[open]) { overflow: hidden; }
   .project-copy { padding-top: 31px; }
   .project-copy p:not(.eyebrow) { font-size: 1rem; }
   .project-copy h2 { font-size: 2rem; }
+  .project-highlights { gap: 8px; }
+  .project-highlights li { padding: 12px; }
   .case-links { gap: 12px 20px; }
   .case-links .action, .case-links .text-link { gap: 10px; font-size: .9rem; }
   .case-links .action { padding-inline: 14px; min-height: 44px; }

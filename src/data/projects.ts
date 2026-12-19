@@ -5,6 +5,7 @@ interface ProjectCopy {
   summary: string;
   story: string;
   detail?: string;
+  highlights?: { title: string; description: string }[];
   queries?: {
     title: string;
     questions: [kind: "driving" | "maintenance" | "fuel" | "trend" | "comparison" | "savings", question: string][];
@@ -16,6 +17,7 @@ export interface Project {
   title: string;
   technologies: string[];
   githubUrl?: string;
+  upstreamUrl?: string;
   demoUrl?: string;
   es: ProjectCopy;
   en: ProjectCopy;
@@ -27,15 +29,21 @@ export const panelProject: Project = {
   technologies: ["JavaScript", "Canvas 2D", "Python", "Homepage", "Glances", "Docker"],
   es: {
     category: "Sistemas",
-    summary: "Mi panel de control para el servidor de casa. Desde la tapa puedo consultar la carga de cada núcleo, la memoria y el tráfico de red.",
-    story: "Quería saber de un vistazo si el equipo estaba al límite y qué contenedor tenía la culpa. Sobre Homepage dibujé una réplica del Mini PC: puedo girarla, cambiar las luces y convertir la tapa en un monitor de CPU, memoria y tráfico.",
-    detail: "Me faltaba una vista de las actualizaciones de Linux Mint. Escribí un servicio en Python que lee las listas locales de APT y compara el núcleo instalado con el que está en uso para saber si toca reiniciar.",
+    summary: "Un panel visual para consultar el estado de mi servidor doméstico.",
+    story: "Una réplica interactiva del Mini PC convierte la tapa en un panel de monitorización.",
+    highlights: [
+      { title: "Estado del servidor", description: "Consulta la carga de cada núcleo, la memoria, el tráfico de red y el uso de los contenedores." },
+      { title: "Actualizaciones de Linux", description: "Un servicio en Python revisa las actualizaciones de Mint y avisa si hace falta reiniciar." },
+    ],
   },
   en: {
     category: "Systems",
-    summary: "My custom dashboard for the home server. The lid of the model shows per-core CPU load, memory and network traffic.",
-    story: "I wanted to see at a glance when the machine was struggling and which container was responsible. I built a replica of my Mini PC on top of Homepage. I can rotate the model, change the lights and turn the lid into a CPU, memory and traffic monitor.",
-    detail: "I still needed a view of Linux Mint updates, so I wrote a Python service that reads the local APT lists and compares the installed kernel with the running one to tell when a restart is due.",
+    summary: "A visual dashboard for checking the status of my home server.",
+    story: "An interactive Mini PC replica turns its lid into a server monitoring panel.",
+    highlights: [
+      { title: "Server status", description: "Check per-core CPU load, memory, network traffic and container usage." },
+      { title: "Linux updates", description: "A Python service checks Mint updates and tells me when a restart is needed." },
+    ],
   },
 };
 
@@ -99,14 +107,22 @@ export const projectsData: Project[] = [
     es: {
       category: "Web · TFG",
       summary: "Planifica rutas con paradas, precios de combustible y previsión del tiempo.",
-      story: "En mi TFG hice un planificador para organizar un viaje por carretera desde el mapa. Añadí paradas, precios de gasolineras según el combustible elegido y previsión del tiempo, además de opciones para guardar rutas favoritas y compartirlas.",
-      detail: "Lo desplegué primero en AWS y después lo trasladé a casa. Ahora Jenkins se encarga del despliegue con Docker y un VPS recibe el tráfico público.",
+      story: "Planificador web de viajes por carretera que desarrollé como mi TFG.",
+      highlights: [
+        { title: "Planifica la ruta", description: "Añade paradas y consulta precios de combustible y previsión del tiempo durante el viaje." },
+        { title: "Guarda y comparte", description: "Conserva tus rutas favoritas y compártelas para organizar el viaje con otras personas." },
+      ],
+      detail: "Primero lo desplegué en AWS; ahora funciona en casa con Docker y Jenkins, detrás de un VPS.",
     },
     en: {
       category: "Web · Final Project",
       summary: "Plan driving routes with stops, fuel prices and weather forecasts.",
-      story: "For my degree project, I built a map-based road trip planner. I added stops, station prices for the fuel you choose, and weather forecasts, along with options to save favourite routes and share them.",
-      detail: "I first deployed it on AWS, then moved it to my home server. Jenkins now handles deployment with Docker, and a VPS receives public traffic.",
+      story: "A web-based road trip planner I built as my final degree project.",
+      highlights: [
+        { title: "Plan your route", description: "Add stops and check fuel prices and weather forecasts along the way." },
+        { title: "Save and share", description: "Keep favourite routes and share them to plan a trip with others." },
+      ],
+      detail: "It started on AWS and now runs at home with Docker and Jenkins, behind a VPS.",
     },
   },
   {
@@ -116,31 +132,47 @@ export const projectsData: Project[] = [
     es: {
       category: "Bot de Discord",
       summary: "Avisa en Discord de Twitch Drops, juegos gratis, Pick’em y reinicios de límites de IA.",
-      story: "Gesco reúne Twitch Drops, promociones de Epic, Pick’em y reinicios de límites de IA. Cada persona elige las menciones con /avisos y filtra por juego con /drops.",
-      detail: "Si empieza otra fase de un torneo, el bot actualiza el mensaje original. Interpreta plazos en inglés y español, indica las fechas aproximadas y solo recuerda el cierre si conoce el día.",
+      story: "Gesco reúne en Discord avisos de juegos, torneos y servicios de IA.",
+      highlights: [
+        { title: "Avisos a medida", description: "Twitch Drops, juegos gratis de Epic, Pick’em y reinicios de límites de IA. Cada persona configura menciones y juegos." },
+        { title: "Torneos y plazos", description: "Actualiza el mensaje al cambiar de fase y entiende fechas en español e inglés. Solo avisa del cierre cuando conoce el día." },
+      ],
     },
     en: {
       category: "Discord Bot",
       summary: "Posts Discord alerts for Twitch Drops, free games, Pick’em and AI usage limit resets.",
-      story: "I run Gesco on my Mini PC to track Twitch Drops, Epic giveaways, Pick’em deadlines and one-off AI usage limit resets. Each Discord member can opt into mentions with /avisos and filter games with /drops.",
-      detail: "When a tournament moves to a new stage, the bot updates the original message. It reads deadlines in English and Spanish, marks estimates and only sends a reminder if the closing date is known.",
+      story: "Gesco brings alerts for games, tournaments and AI services together in Discord.",
+      highlights: [
+        { title: "Personalised alerts", description: "Twitch Drops, Epic giveaways, Pick’em and AI usage limit resets. Members choose mentions and filter games." },
+        { title: "Tournaments and deadlines", description: "Updates its message when a tournament stage changes and reads dates in English or Spanish. Closing reminders go out only when the date is known." },
+      ],
     },
   },
   {
     id: "orpheus",
-    title: "Orpheus · ZOWIE",
+    title: "Orpheus - ZOWIE",
     technologies: ["Rust", "Windows API", "USB HID"],
+    githubUrl: "https://github.com/IHoracio/orpheus-zowie-ec2cw",
+    upstreamUrl: "https://github.com/lindestad/orpheus",
     es: {
       category: "Windows",
-      summary: "Detecta juegos y recuerda cambiar a mano los Hz del ZOWIE EC2-CW.",
-      story: "Adapté un fork de Orpheus para mi ZOWIE EC2-CW. Cuando el programa detecta un juego en primer plano, me avisa para pasar de 125 a 1000 Hz con el botón del ratón, y me recuerda volver a 125 Hz al cerrar el último juego.",
-      detail: "Mantengo el seguimiento aunque cambie de ventana con Alt+Tab. Como no pude verificar un cambio por software en este modelo, el panel distingue los Hz que sugiere de los que confirmo mirando el LED del ratón.",
+      summary: "Proyecto personal para recordar cambiar los Hz de mi ratón ZOWIE EC2-CW según esté jugando o no.",
+      story: "Un fork de Orpheus para mi ZOWIE EC2-CW. Como el ratón no tiene software de configuración, el programa me recuerda cambiar los Hz manualmente.",
+      highlights: [
+        { title: "125 Hz", description: "Cuando no juego" },
+        { title: "1000 Hz", description: "Al abrir un juego" },
+      ],
+      detail: "El cambio se hace con el botón del ratón. La app detecta los juegos, incluso si cambio de ventana con Alt+Tab, y me recuerda volver a 125 Hz al cerrar el último.",
     },
     en: {
       category: "Windows",
-      summary: "Detects games and reminds you to switch the ZOWIE EC2-CW’s rate manually.",
-      story: "I adapted an Orpheus fork for my ZOWIE EC2-CW. When it detects a game in the foreground, it reminds me to use the mouse button to switch from 125 to 1000 Hz, then switch back when the last game closes.",
-      detail: "I keep tracking the game even if I Alt+Tab away. Since I couldn’t verify a way to change the rate in software on this model, the panel shows the suggested rate separately from the one I confirm by checking the mouse’s LED.",
+      summary: "A personal project that reminds me to change my ZOWIE EC2-CW’s polling rate depending on whether I’m gaming.",
+      story: "A fork of Orpheus for my ZOWIE EC2-CW. Since the mouse has no configuration software, the app reminds me to change the polling rate manually.",
+      highlights: [
+        { title: "125 Hz", description: "When I’m not gaming" },
+        { title: "1000 Hz", description: "When I open a game" },
+      ],
+      detail: "I switch rates with the mouse button. The app detects games even if I Alt+Tab away, and reminds me to return to 125 Hz when I close the last one.",
     },
   },
   {
@@ -151,14 +183,20 @@ export const projectsData: Project[] = [
     es: {
       category: "Web personal",
       summary: "Esta web, desde el modelo en Canvas hasta el despliegue en casa.",
-      story: "El modelo interactivo del Mini PC nació en mi panel privado. Para traerlo aquí separé el dibujo de los datos del servidor: un lienzo pinta el aluminio y el cristal, y otro se ocupa de la luz.",
-      detail: "Al arrastrar, el navegador proyecta cada cara según el ángulo de giro. Cuando sueltas el modelo deja de dibujar. El resultado funciona sin motor 3D y sin consultar el servidor.",
+      story: "Mi web personal, con un modelo interactivo dibujado en Canvas y desplegada en casa.",
+      highlights: [
+        { title: "Modelo interactivo", description: "Gira el Mini PC arrastrándolo. Está dibujado en Canvas, sin motor 3D." },
+        { title: "Despliegue propio", description: "React y Vite empaquetados con Docker y servidos con Nginx desde casa." },
+      ],
     },
     en: {
       category: "Personal Site",
       summary: "This site, from the Canvas model to deployment on my home server.",
-      story: "The interactive Mini PC started out on my private dashboard. I separated the drawing from the server data: one canvas paints the aluminium and glass, while another handles the lighting.",
-      detail: "As you drag, the browser projects each face according to its angle. When you let go, it stops drawing. That way the model runs without a 3D engine or calls to my server.",
+      story: "My personal site, featuring an interactive Canvas model and hosted at home.",
+      highlights: [
+        { title: "Interactive model", description: "Rotate the Mini PC by dragging. It’s drawn in Canvas, without a 3D engine." },
+        { title: "Self-hosted", description: "React and Vite, packaged with Docker and served with Nginx from home." },
+      ],
     },
   },
 ];

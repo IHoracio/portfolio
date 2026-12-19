@@ -20,6 +20,7 @@ export default {
   close: "Cerrar",
   demo: "Abrir RouteMaster",
   source: "Ver código",
+  upstream: "Repositorio original",
   followRoute: { site: "Cómo se sirve esta web", dashboard: "Cómo accedo al panel", vehicle: "Ver la infraestructura" },
   botAlt: "Aviso real de Gesco publicado en Discord",
   mouseAlt: "Panel de Orpheus para cambiar la frecuencia del ratón a mano",

@@ -1,11 +1,17 @@
 pipeline {
     agent any
+
+    options {
+        skipDefaultCheckout(true)
+    }
     
     stages {
         stage('Checkout') {
             steps {
-                // Pull latest changes from the branch configured in Jenkins
-                checkout scm
+                // Retry transient GitHub connection resets during checkout.
+                retry(3) {
+                    checkout scm
+                }
             }
         }
         

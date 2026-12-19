@@ -1,37 +1,51 @@
-import profilePic from "../../assets/images/profile.png";
-import aureola from "../../assets/images/aureolaBlue.png";
+import { FiArrowUpRight, FiGithub, FiLinkedin, FiMapPin, FiMinus, FiPlus } from "react-icons/fi";
+import { useLanguage } from "../../contexts/LanguageContext";
 import useTranslations from "../hooks/useTranslations";
-export default function SobreMi() {
+
+export default function SobreMi({ open, onToggle }: { open: boolean; onToggle: () => void }) {
   const t = useTranslations();
+  const { language } = useLanguage();
+  const dates = new Intl.DateTimeFormat(language, { month: "short", year: "numeric", timeZone: "UTC" });
+  const history = [
+    { start: "2026-11", company: "Up Spain", role: "Frontend" },
+    { start: "2026-06", company: "Metrica Consulting · Banco Santander", role: "Frontend" },
+    { start: "2025-09", company: "Metrica Consulting", role: "Full stack" },
+  ];
 
   return (
-    <>
-      <div className="relative">
-        <img
-          src={aureola}
-          alt="Decoracion"
-          className="w-75 mx-auto mb-3 mt-10 md:mt-10 md:w-150 md:h-20 lg:w-5xl lg:h-15xl lg:mx-auto"
-        />
-        <h3
-          className="text-3xl font-bold text-center mt-10 md:text-5xl md:mt-7 lg:text-7xl lg:mt-7 relative"
-          style={{
-            opacity: 1,
-            transform: "scale(1)",
-            textShadow: "0 0 10px rgba(180, 210, 255, 0.8)",
-          }}
-        >
-          &lt;{t.contactTitle}/&gt;
-        </h3>
+    <section id="sobre-mi" className="wrap about" aria-labelledby="about-title">
+      <div className="profile-bar">
+        <h2 id="about-title">
+          <button type="button" aria-expanded={open} aria-controls="profile" onClick={onToggle}>
+            {open ? <FiMinus aria-hidden="true" /> : <FiPlus aria-hidden="true" />}{t.about}
+          </button>
+        </h2>
+        <span className="location"><FiMapPin aria-hidden="true" />{t.place}</span>
+        <a href="https://github.com/IHoracio" target="_blank" rel="noreferrer">
+          <FiGithub aria-hidden="true" /><span>GitHub</span><FiArrowUpRight aria-hidden="true" />
+        </a>
+        <a href="https://www.linkedin.com/in/mariomartinmorilla/" target="_blank" rel="noreferrer">
+          <FiLinkedin aria-hidden="true" /><span>LinkedIn</span><FiArrowUpRight aria-hidden="true" />
+        </a>
       </div>
-      <img
-        src={profilePic}
-        alt="Imagen de Perfil"
-        className="w-[65cqw] h-[65cqw] sm:w-[40cqw] sm:h-[40cqw] md:w-[40cqw] md:h-[40cqw] lg:w-[20cqw] lg:h-[20cqw] rounded-lg shadow-md border-2 border-gray-300 mx-auto mt-10 lg:mt-15 object-cover bg-gray-800/30"
-        style={{ objectPosition: "0% 25%" }}
-      />
-      <p className="font-mono ml-10 mr-10 text-center text-lg mt-10 md:text-xl md:mt-10 lg:ml-60 lg:mr-60">
-        {t.aboutText}
-      </p>
-    </>
+      <div className="bio" id="profile" hidden={!open}>
+        <div>
+          <p>{t.bio}</p>
+          <p>{t.bio2}</p>
+        </div>
+        <div>
+          <h3 className="eyebrow">{t.career}</h3>
+          <ol>
+            {history.map(({ start, company, role }, i) => (
+              <li key={start}>
+                <span>{company}</span>
+                <span>{role}</span>
+                <span>{dates.format(new Date(start))} — {i === 0 ? t.current : dates.format(new Date(history[i - 1].start))}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
   );
 }

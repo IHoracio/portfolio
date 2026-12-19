@@ -1,25 +1,46 @@
+import type es from "./es";
+
 export default {
-  contactTitle: "Contact",
-  aboutText: "Hello! I'm Mario, a passionate web developer with experience in creating modern and efficient applications. I love learning new technologies and constantly improving my skills.",
-  downloadCV: "Download CV",
-  proyectsTitle: "Projects",
-
-  // Projects
-  projects: {
-    routemaster: {
-      title: "RouteMaster - Final Degree Project",
-      description: "Smart route planner that optimizes journeys by integrating gas stations, weather forecasts, and personalized vehicle preferences. Developed with a Full Stack architecture and deployed on AWS."
-    },
-    portfolio: {
-      title: "Personal Portfolio",
-      description: "My web portfolio built with React and Tailwind CSS, showcasing my projects and skills.",
-    }
-  },
-  buttons: {
-    code: "Code",
-    demo: "View Demo",
-    clickProyect: "Click to see more"
-  },
-  iconsLimit: "... & more"
-
-};
+  skip: "Skip to content",
+  menu: "Menu",
+  language: "Language",
+  top: "Back to top",
+  projects: "Projects",
+  infra: "Infrastructure",
+  about: "About me",
+  contact: "Contact",
+  role: "Frontend developer",
+  place: "Madrid, Spain",
+  viewProjects: "View projects",
+  cv: "Download CV",
+  rotate: "Drag to rotate",
+  lights: "Tap to toggle the light",
+  view: "Project view",
+  gallery: "Gallery",
+  list: "List",
+  show: "View project",
+  close: "Close",
+  demo: "Open RouteMaster",
+  source: "View code",
+  followRoute: { site: "How this site is served", dashboard: "How I access the dashboard", vehicle: "View infrastructure" },
+  botAlt: "An actual Gesco alert posted in Discord",
+  mouseAlt: "Orpheus panel for manual mouse polling rate changes",
+  enlarge: "Enlarge screenshot",
+  pan: "Swipe to explore",
+  dashboard: "View dashboard",
+  evidence: "Screenshot",
+  tools: "Technologies",
+  next: "Next project",
+  panelAlt: "Mini PC dashboard with resource gauges and network traffic history",
+  routeAlt: "Example route from Cercedilla to Rascafría through the Guadarrama mountains",
+  routeShot: "Route search and map in RouteMaster",
+  career: "Experience",
+  current: "Present",
+  bio: "I started out in telecommunications and went on to earn a dual vocational qualification in network systems administration and web application development.",
+  bio2: "I like understanding what happens between a click on screen and the server’s response. I focus on frontend development at work. For my own projects I also design the APIs and handle deployment.",
+  copy: "Copy",
+  copied: "Copied",
+  notCopied: "Couldn’t copy. Select the text to copy it manually.",
+  email: "email",
+  phone: "phone number",
+} satisfies typeof es;

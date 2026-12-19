@@ -1,24 +1,44 @@
 export default {
-  contactTitle: "Contacto",
-  aboutText: "¡Hola! Soy Mario, un apasionado desarrollador web con experiencia en la creación de aplicaciones modernas y eficientes. Me encanta aprender nuevas tecnologías y mejorar mis habilidades constantemente.",
-  downloadCV: "Descargar CV",
-  proyectsTitle: "Proyectos",
-
-  // Proyectos
-  projects: {
-    routemaster: {
-      title: "RouteMaster - TFG",
-      description: "Planificador de rutas inteligente que optimiza trayectos integrando gasolineras, meteorología y preferencias de vehículo. Desarrollado con arquitectura Full Stack y desplegado en AWS."
-    },
-    portfolio: {
-      title: "Portfolio Personal",
-      description: "Mi portfolio web desarrollado con React y Tailwind CSS, mostrando mis proyectos y habilidades.",
-    }
-  },
-  buttons: {
-    code: "Código",
-    demo: "Ver Demo",
-    clickProyect: "Click para ver más"
-  },
-  iconsLimit: "... y más"
+  skip: "Saltar al contenido",
+  menu: "Menú",
+  language: "Idioma",
+  top: "Volver arriba",
+  projects: "Proyectos",
+  infra: "Infraestructura",
+  about: "Sobre mí",
+  contact: "Contacto",
+  role: "Desarrollador frontend",
+  place: "Madrid, España",
+  viewProjects: "Ver proyectos",
+  cv: "Descargar CV",
+  rotate: "Arrastra para girar",
+  lights: "Pulsa para cambiar la luz",
+  view: "Vista de proyectos",
+  gallery: "Galería",
+  list: "Lista",
+  show: "Ver proyecto",
+  close: "Cerrar",
+  demo: "Abrir RouteMaster",
+  source: "Ver código",
+  followRoute: { site: "Cómo se sirve esta web", dashboard: "Cómo accedo al panel", vehicle: "Ver la infraestructura" },
+  botAlt: "Aviso real de Gesco publicado en Discord",
+  mouseAlt: "Panel de Orpheus para cambiar la frecuencia del ratón a mano",
+  enlarge: "Ampliar captura",
+  pan: "Desliza la imagen",
+  dashboard: "Ver el panel",
+  evidence: "Captura de pantalla",
+  tools: "Tecnologías",
+  next: "Siguiente proyecto",
+  panelAlt: "Panel del Mini PC con los indicadores de uso y la gráfica de tráfico de red",
+  routeAlt: "Ruta de ejemplo de Cercedilla a Rascafría por la sierra de Guadarrama",
+  routeShot: "Buscador de rutas y mapa en RouteMaster",
+  career: "Experiencia",
+  current: "Hoy",
+  bio: "Empecé en Telecomunicaciones y después cursé el doble grado superior de Administración de Sistemas en Red y Desarrollo de Aplicaciones Web.",
+  bio2: "Me gusta entender qué pasa entre un clic en la pantalla y la respuesta del servidor. En el trabajo me centro en el frontend. En mis proyectos también diseño las APIs y me ocupo del despliegue.",
+  copy: "Copiar",
+  copied: "Copiado",
+  notCopied: "No se pudo copiar. Selecciona el texto para copiarlo.",
+  email: "correo",
+  phone: "teléfono",
 };

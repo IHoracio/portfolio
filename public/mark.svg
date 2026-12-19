@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 116 36" role="img" aria-label="MMM">
+  <defs>
+    <path id="m" d="M0 34 8 2h10l3.5 13L31 2h11l-8 32H24l3.8-15.5-9.4 12.2H17l-3.4-12.2L9.8 34Z"/>
+  </defs>
+  <g fill="#f3f2ef">
+    <use href="#m"/>
+    <use href="#m" x="37"/>
+  </g>
+  <use href="#m" x="74" fill="#ff692e"/>
+</svg>

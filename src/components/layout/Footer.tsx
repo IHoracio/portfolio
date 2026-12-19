@@ -1,15 +1,12 @@
-import "../../styles/index.css";
+import { FiArrowUp } from "react-icons/fi";
+import useTranslations from "../hooks/useTranslations";
 
-function Footer() {
-  const currentYear = new Date().getFullYear();
-
+export default function Footer() {
+  const t = useTranslations();
   return (
-    <>
-      <div className="bg-gray-700 p-5 flex justify-between items-center shadow-lg">
-        <span className="text-blue-100 md:ml-15">mariomartinmorilla.es</span>
-        <span className="text-[0.6rem] md:mr-10 md:ml-15 md:text-[1rem]">© {currentYear} Mario Martin Morilla</span>
-      </div>
-    </>
+    <footer className="wrap colophon">
+      <span>© {new Date().getFullYear()} Mario Martín Morilla</span>
+      <a href="#inicio">{t.top} <FiArrowUp aria-hidden="true" /></a>
+    </footer>
   );
 }
-export default Footer;

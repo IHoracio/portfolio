@@ -26,11 +26,11 @@ export interface Project {
 export const panelProject: Project = {
   id: "panel",
   title: "Mini PC",
-  technologies: ["JavaScript", "Canvas 2D", "Python", "Homepage", "Glances", "Docker"],
+  technologies: ["JavaScript", "Canvas 2D", "Python", "Homepage", "Glances", "Docker", "Obsidian"],
   es: {
     category: "Sistemas",
-    summary: "Un panel visual para consultar el estado de mi servidor doméstico.",
-    story: "Una réplica interactiva del Mini PC convierte la tapa en un panel de monitorización.",
+    summary: "Monitorizo mi servidor de casa y uso Atlas para ver qué servicios dependen de cada túnel.",
+    story: "Dibujé una réplica interactiva del Mini PC y convertí su tapa en un monitor de recursos.",
     highlights: [
       { title: "Estado del servidor", description: "Consulta la carga de cada núcleo, la memoria, el tráfico de red y el uso de los contenedores." },
       { title: "Actualizaciones de Linux", description: "Un servicio en Python revisa las actualizaciones de Mint y avisa si hace falta reiniciar." },
@@ -38,8 +38,8 @@ export const panelProject: Project = {
   },
   en: {
     category: "Systems",
-    summary: "A visual dashboard for checking the status of my home server.",
-    story: "An interactive Mini PC replica turns its lid into a server monitoring panel.",
+    summary: "I monitor my home server and use Atlas to see which services rely on each tunnel.",
+    story: "I drew an interactive replica of my Mini PC and turned its lid into a resource monitor.",
     highlights: [
       { title: "Server status", description: "Check per-core CPU load, memory, network traffic and container usage." },
       { title: "Linux updates", description: "A Python service checks Mint updates and tells me when a restart is needed." },

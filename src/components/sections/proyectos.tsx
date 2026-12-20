@@ -8,6 +8,7 @@ import { useLanguage } from "../../contexts/LanguageContext";
 import { projectsData, type Project, type ProjectId } from "../../data/projects";
 import useTranslations from "../hooks/useTranslations";
 import type { InfraRoute } from "../infra/infraCopy";
+import AtlasDemo from "../mini/AtlasDemo";
 import Machine from "../mini/Machine";
 import VehicleReadings from "../vehicle/VehicleReadings";
 import VehicleArt from "../art/VehicleArt";
@@ -55,6 +56,7 @@ function ProjectDetail({ project, onFollowRoute }: { project: Project } & RouteL
           </ul>
         )}
         {copy.detail && <p>{copy.detail}</p>}
+        {project.id === "panel" && <AtlasDemo />}
         {copy.queries && <TripQueries queries={copy.queries} />}
         <ul className="tools" aria-label={t.tools}>
           {project.technologies.map(tech => <li key={tech}>{tech}</li>)}

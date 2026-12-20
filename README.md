@@ -23,7 +23,7 @@ Mario Martín Morilla's personal portfolio, built with **React 19 + Vite**, **Ty
 
 | Project | What it does |
 | --- | --- |
-| **Mini PC** | A home server dashboard with per-core CPU, memory and network monitoring, plus a Linux Mint update checker. The portfolio includes an interactive replica of the device. |
+| **Mini PC** | A home server dashboard with resource monitoring, a Linux Mint update checker and Atlas, a map built from Obsidian notes and Docker status. The portfolio includes an interactive replica and an Atlas demo that simulates a tunnel outage and shows its effect on the dashboard, this site and RouteMaster. |
 | **Viajes Vehiculo** | An Android app for logging trips and fuel stops, with a local MCP server for exploring driving history. The case study shows how the car, phone and Mini PC connect and documents 39 OBD-II readings without exposing trip records. |
 | **RouteMaster** | A road-trip planner with stops, fuel prices and weather forecasts. The case study includes an illustrated route from Cercedilla to Rascafría. [Live demo](https://routemaster.mariomartinmorilla.es) · [Source code](https://github.com/IHoracio/TFG-RouteMaster) |
 | **Gesco** | A Discord bot that posts alerts for Twitch Drops, free games, Pick’em and AI usage limit resets. The case study includes three examples of its notifications. |
